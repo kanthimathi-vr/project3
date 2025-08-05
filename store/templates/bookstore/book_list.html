@@ -1,0 +1,26 @@
+{% extends "bookstore/base.html" %}
+{% block content %}
+<h1>All Books</h1>
+<p><a class="btn btn-primary" href="{% url 'book_create' %}">Add Book</a></p>
+<table class="table table-striped">
+  <thead>
+    <tr><th>Title</th><th>Author</th><th>Price</th><th>Categories</th><th>&nbsp;</th></tr>
+  </thead>
+  <tbody>
+    {% for book in books %}
+      <tr>
+        <td><a href="{% url 'book_detail' book.id %}">{{ book.title }}</a></td>
+        <td>{{ book.author.name }}</td>
+        <td>{{ book.price }}</td>
+        <td>{% for cat in book.categories.all %} <span class="badge bg-secondary">{{ cat.name }}</span> {% endfor %}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'book_update' book.id %}">Edit</a>
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'book_delete' book.id %}">Delete</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">No books yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

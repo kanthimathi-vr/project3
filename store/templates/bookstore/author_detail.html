@@ -1,0 +1,15 @@
+{% extends "bookstore/base.html" %}
+{% block content %}
+<h1>{{ author.name }}</h1>
+<p>{{ author.bio }}</p>
+<h2>Books by {{ author.name }}</h2>
+<ul class="list-group">
+  {% for book in books %}
+    <li class="list-group-item">
+      <a href="{% url 'book_detail' book.id %}">{{ book.title }}</a> — {{ book.price }}
+    </li>
+  {% empty %}
+    <li class="list-group-item">No books by this author yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

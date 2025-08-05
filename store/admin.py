@@ -1,0 +1,17 @@
+
+from django.contrib import admin
+from .models import Author, Book, Category
+
+@admin.register(Author)
+class AuthorAdmin(admin.ModelAdmin):
+    list_display = ('name',)
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ('name',)
+
+@admin.register(Book)
+class BookAdmin(admin.ModelAdmin):
+    list_display = ('title', 'author', 'price')
+    list_filter = ('categories', 'author')
+    search_fields = ('title',)
